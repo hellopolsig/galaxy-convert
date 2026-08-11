@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GalaxyConvert — Premium Dosya Dönüştürücü</title>
+    <meta name="description" content="Dosyalarınızı anında dönüştürün. Video, ses, görsel ve belge formatları arasında ücretsiz, hızlı ve güvenli dönüşüm.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Animated Starfield -->
+    <canvas id="starfield"></canvas>
+
+    <!-- Galaxy Overlay -->
+    <div class="galaxy-overlay"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="#" class="logo">
+                <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="20" cy="20" r="18" stroke="url(#logoGrad)" stroke-width="1.5" fill="none"/>
+                    <ellipse cx="20" cy="20" rx="18" ry="8" stroke="url(#logoGrad)" stroke-width="1" fill="none" transform="rotate(30 20 20)"/>
+                    <ellipse cx="20" cy="20" rx="18" ry="8" stroke="url(#logoGrad)" stroke-width="1" fill="none" transform="rotate(-30 20 20)"/>
+                    <circle cx="20" cy="20" r="3" fill="url(#logoGrad)"/>
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40">
+                            <stop offset="0%" stop-color="#888"/>
+                            <stop offset="50%" stop-color="#fff"/>
+                            <stop offset="100%" stop-color="#888"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="logo-text">Galaxy<span class="logo-accent">Convert</span></span>
+            </a>
+            <nav class="nav">
+                <a href="#converter" class="nav-link">Dönüştür</a>
+                <a href="#features" class="nav-link">Özellikler</a>
+                <a href="#formats" class="nav-link">Formatlar</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            <span>100% Tarayıcıda Çalışır — Dosyalarınız Güvende</span>
+        </div>
+        <h1 class="hero-title">
+            Dosyalarınızı <span class="text-gradient">Galaktik Hızda</span> Dönüştürün
+        </h1>
+        <p class="hero-subtitle">
+            Video, ses, görsel ve belge dosyalarınızı saniyeler içinde dönüştürün. 
+            Tamamen ücretsiz, sınırsız ve güvenli.
+        </p>
+        <div class="hero-stats">
+            <div class="stat">
+                <span class="stat-number">50+</span>
+                <span class="stat-label">Format Desteği</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <span class="stat-number">∞</span>
+                <span class="stat-label">Sınırsız Dönüşüm</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <span class="stat-number">0</span>
+                <span class="stat-label">Sunucu Yüklemesi</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Converter Section -->
+    <section class="converter" id="converter">
+        <div class="converter-container">
+            <!-- Category Tabs -->
+            <div class="category-tabs" role="tablist">
+                <button class="tab active" data-category="video" role="tab" id="tab-video">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10,8 16,12 10,16"/></svg>
+                    <span>Video</span>
+                </button>
+                <button class="tab" data-category="audio" role="tab" id="tab-audio">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                    <span>Ses</span>
+                </button>
+                <button class="tab" data-category="image" role="tab" id="tab-image">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                    <span>Görsel</span>
+                </button>
+                <button class="tab" data-category="document" role="tab" id="tab-document">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    <span>Belge</span>
+                </button>
+            </div>
+
+            <!-- Upload Area -->
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon-wrapper">
+                    <svg class="upload-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="32" cy="32" r="30" stroke="rgba(255,255,255,0.15)" stroke-width="1" stroke-dasharray="4 4"/>
+                        <path d="M32 44V24M32 24L24 32M32 24L40 32" stroke="rgba(255,255,255,0.6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <p class="upload-title">Dosyanızı buraya sürükleyin</p>
+                <p class="upload-subtitle">veya</p>
+                <label class="upload-btn" for="fileInput">
+                    <span>Dosya Seçin</span>
+                </label>
+                <input type="file" id="fileInput" class="file-input" />
+                <p class="upload-hint">Maksimum dosya boyutu: 2GB</p>
+            </div>
+
+            <!-- File Info (shown after file selected) -->
+            <div class="file-info" id="fileInfo" style="display: none;">
+                <div class="file-info-left">
+                    <div class="file-icon" id="fileIcon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+                    </div>
+                    <div class="file-details">
+                        <p class="file-name" id="fileName">dosya.mp4</p>
+                        <p class="file-size" id="fileSize">12.5 MB</p>
+                    </div>
+                </div>
+                <button class="file-remove" id="fileRemove" title="Dosyayı kaldır">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <!-- Format Selection -->
+            <div class="format-selection" id="formatSelection" style="display: none;">
+                <div class="format-box">
+                    <label class="format-label">Kaynak Format</label>
+                    <div class="format-value" id="sourceFormat">MP4</div>
+                </div>
+                <div class="format-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+                    <div class="format-arrow-glow"></div>
+                </div>
+                <div class="format-box">
+                    <label class="format-label">Hedef Format</label>
+                    <select class="format-select" id="targetFormat">
+                        <option value="">Format seçin...</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Convert Button -->
+            <div class="convert-wrapper" id="convertWrapper" style="display: none;">
+                <button class="convert-btn" id="convertBtn">
+                    <span class="convert-btn-text">Dönüştürmeyi Başlat</span>
+                    <svg class="convert-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5,3 19,12 5,21"/></svg>
+                </button>
+            </div>
+
+            <!-- Progress Area -->
+            <div class="progress-area" id="progressArea" style="display: none;">
+                <div class="progress-header">
+                    <span class="progress-status" id="progressStatus">Dönüştürülüyor...</span>
+                    <span class="progress-percent" id="progressPercent">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-bar" id="progressBar"></div>
+                    <div class="progress-glow"></div>
+                </div>
+                <p class="progress-detail" id="progressDetail">FFmpeg yükleniyor...</p>
+            </div>
+
+            <!-- Download Area -->
+            <div class="download-area" id="downloadArea" style="display: none;">
+                <div class="download-success">
+                    <svg class="download-check" viewBox="0 0 64 64" fill="none">
+                        <circle cx="32" cy="32" r="30" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                        <path d="M20 32L28 40L44 24" stroke="rgba(255,255,255,0.8)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h3 class="download-title">Dönüştürme Tamamlandı!</h3>
+                    <p class="download-info" id="downloadInfo">dosya.mp3 — 4.2 MB</p>
+                </div>
+                <button class="download-btn" id="downloadBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>Dosyayı İndir</span>
+                </button>
+                <button class="new-convert-btn" id="newConvertBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23,4 23,10 17,10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                    <span>Yeni Dönüşüm</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Supported Formats -->
+    <section class="formats-section" id="formats">
+        <h2 class="section-title">Desteklenen <span class="text-gradient">Formatlar</span></h2>
+        <div class="formats-grid">
+            <div class="format-card">
+                <div class="format-card-icon video-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10,8 16,12 10,16"/></svg>
+                </div>
+                <h3>Video</h3>
+                <div class="format-tags">
+                    <span class="format-tag">MP4</span>
+                    <span class="format-tag">WebM</span>
+                    <span class="format-tag">AVI</span>
+                    <span class="format-tag">MKV</span>
+                    <span class="format-tag">MOV</span>
+                    <span class="format-tag">GIF</span>
+                    <span class="format-tag">FLV</span>
+                    <span class="format-tag">3GP</span>
+                    <span class="format-tag">M4V</span>
+                    <span class="format-tag">WMV</span>
+                </div>
+            </div>
+            <div class="format-card">
+                <div class="format-card-icon audio-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                </div>
+                <h3>Ses</h3>
+                <div class="format-tags">
+                    <span class="format-tag">MP3</span>
+                    <span class="format-tag">WAV</span>
+                    <span class="format-tag">OGG</span>
+                    <span class="format-tag">AAC</span>
+                    <span class="format-tag">FLAC</span>
+                    <span class="format-tag">M4A</span>
+                    <span class="format-tag">WMA</span>
+                    <span class="format-tag">OPUS</span>
+                </div>
+            </div>
+            <div class="format-card">
+                <div class="format-card-icon image-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                </div>
+                <h3>Görsel</h3>
+                <div class="format-tags">
+                    <span class="format-tag">PNG</span>
+                    <span class="format-tag">JPG</span>
+                    <span class="format-tag">WebP</span>
+                    <span class="format-tag">GIF</span>
+                    <span class="format-tag">BMP</span>
+                    <span class="format-tag">ICO</span>
+                    <span class="format-tag">TIFF</span>
+                    <span class="format-tag">SVG</span>
+                </div>
+            </div>
+            <div class="format-card">
+                <div class="format-card-icon doc-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </div>
+                <h3>Belge</h3>
+                <div class="format-tags">
+                    <span class="format-tag">PDF</span>
+                    <span class="format-tag">TXT</span>
+                    <span class="format-tag">CSV</span>
+                    <span class="format-tag">JSON</span>
+                    <span class="format-tag">XML</span>
+                    <span class="format-tag">HTML</span>
+                    <span class="format-tag">MD</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2 class="section-title">Neden <span class="text-gradient">GalaxyConvert</span>?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10"/></svg>
+                </div>
+                <h3>Işık Hızında</h3>
+                <p>Dosyalarınız tarayıcınızda işlenir. Sunucu bekleme süresi yok, anında dönüşüm.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                </div>
+                <h3>%100 Güvenli</h3>
+                <p>Dosyalarınız asla sunucuya yüklenmez. Tüm işlemler cihazınızda gerçekleşir.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <h3>Sınırsız Kullanım</h3>
+                <p>Günlük limit yok, kayıt gerekmez. İstediğiniz kadar dosya dönüştürün.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                </div>
+                <h3>50+ Format</h3>
+                <p>Video, ses, görsel ve belge formatları arasında sorunsuz dönüşüm yapın.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-logo">
+                <svg class="logo-icon small" viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="18" stroke="rgba(255,255,255,0.3)" stroke-width="1" fill="none"/>
+                    <circle cx="20" cy="20" r="3" fill="rgba(255,255,255,0.5)"/>
+                </svg>
+                <span>GalaxyConvert</span>
+            </div>
+            <p class="footer-text">Tüm dönüşümler tarayıcınızda gerçekleşir. Dosyalarınız cihazınızdan asla ayrılmaz.</p>
+            <div class="footer-divider"></div>
+            <p class="footer-copyright">© 2026 GalaxyConvert. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js"></script>
+    <script src="https://unpkg.com/@ffmpeg/util@0.12.1/dist/umd/util.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
